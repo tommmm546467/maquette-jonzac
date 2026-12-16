@@ -1,0 +1,251 @@
+/* Les Deux Sources (Jonzac), V1 : habillage du gabarit du site livré de T'Nature (reset, tokens, style et scripts copiés tels quels).
+   Trois couleurs (origines dans 01-Plan.md et _recherche/identite/choix.md) : le vert d'eau très pâle de l'eau thermale (#EEF4F0, le fond),
+   le bleu cobalt du mur de la chambre de L'Olivier (#2348A8, en petites touches) et l'encre du canapé de cuir noir (#1F2430).
+   Les nuances claires sont ces couleurs mêlées au blanc. Étoiles : doré #B07F12 (le pineau des Charentes), seule exception permise.
+   Titres en Fraunces, texte en Plus Jakarta Sans (polices.css). Chargée en dernier. */
+
+:root{
+  --c-encre:#1F2430;--c-encre-doux:color-mix(in srgb,#1F2430 74%,#FFFFFF);--c-blanc:#FFFFFF;
+  --c-ivoire:#EEF4F0;--c-creme:color-mix(in srgb,#2348A8 8%,#FFFFFF);
+  --c-sable:color-mix(in srgb,#2348A8 6%,#FFFFFF);--c-peche:color-mix(in srgb,#2348A8 10%,#FFFFFF);
+  --c-abricot:color-mix(in srgb,#2348A8 22%,#FFFFFF);--c-terre:color-mix(in srgb,#1F2430 30%,#EEF4F0);
+  --c-rose-poudre:color-mix(in srgb,#2348A8 12%,#FFFFFF);--c-rose:color-mix(in srgb,#2348A8 50%,#FFFFFF);
+  --c-corail:#2348A8;--c-framboise:color-mix(in srgb,#2348A8 80%,#000000);
+  --c-bois-rose:#2348A8;--c-bois-rose-sombre:color-mix(in srgb,#2348A8 70%,#000000);--c-bois-rose-fond:#2348A8;
+  --c-terre-texte:color-mix(in srgb,#1F2430 82%,#FFFFFF);
+  --c-mauve:color-mix(in srgb,#2348A8 18%,#FFFFFF);--c-ocre:#2348A8;
+  --c-teinte:color-mix(in srgb,#2348A8 7%,#FFFFFF);
+  --etoile:#B07F12;
+  --bordure-douce:rgba(31,36,48,.14);
+  --degrade-logo:linear-gradient(100deg,#2348A8 0%,color-mix(in srgb,#2348A8 45%,#FFFFFF) 60%,#EEF4F0 100%);
+  --ombre-carte:0 8px 30px rgba(31,36,48,.08);--ombre-survol:0 16px 44px rgba(31,36,48,.15);--ombre-header:0 2px 18px rgba(31,36,48,.10);
+  --f-titre:'Fraunces',Georgia,serif;
+  --f-ui:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif;
+  --f-corps:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;
+  --fs-h1:clamp(2.3rem,4.8vw,4.2rem);
+  --fs-h2:clamp(1.9rem,3.4vw,2.8rem);
+  --lh-titre:1.08;
+  --obt-title-font:'Fraunces',Georgia,serif;
+  --obt-accent:#2348A8;--obt-accent-text:#FFFFFF;--obt-bg:#FFFFFF;--obt-text:#1F2430;--obt-line:rgba(31,36,48,.14);
+  --h-logo:40px;
+}
+h1,h2,.hero__titre,.modale__titre{font-weight:600;letter-spacing:-.015em}
+h3{font-weight:600}
+body{font-size:1.0625rem}
+.contenant{max-width:1320px}
+.ins{white-space:nowrap}
+.section--blanc{background:#FFFFFF}
+.section--blanc::before{display:none}
+h1,h2,h3,.chapo{text-wrap:balance}
+
+/* le logo : deux gouttes qui se touchent, puis le nom */
+.logo__image{width:auto;height:var(--h-logo,40px)}
+.pied__logo .logo__image{height:44px}
+
+/* l'écran d'entrée : la cour de La Courette, le logo en haut dans le ciel */
+.loader{place-items:start center}
+.loader__voile{background:linear-gradient(180deg,rgba(31,36,48,.46) 0%,rgba(31,36,48,.18) 42%,rgba(31,36,48,.05) 70%);opacity:1}
+.loader__logo{margin-top:clamp(2.6rem,13vh,7.5rem)}
+.loader__logo::before{display:none}
+.loader__logo .logo__image{height:clamp(54px,8.5vw,92px);filter:drop-shadow(0 2px 14px rgba(31,36,48,.6))}
+
+/* l'en-tête : la barre a la largeur du texte, les liens au centre, le numéro en graisse normale et jamais souligné (O1), jamais cliquable (O11) */
+.entete__grille{max-width:1320px}
+.entete__tel,.entete__tel:hover,.entete__tel:focus,.entete__tel:focus-visible{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--f-ui);font-weight:400;font-size:.95rem;text-decoration:none;color:var(--c-encre);white-space:nowrap;cursor:default}
+.entete__tel span{font-weight:400;text-decoration:none}
+.entete__tel svg{width:17px;height:17px;color:var(--c-bois-rose-fond)}
+.entete[data-etat="transparent"] .entete__tel,.entete[data-etat="transparent"] .entete__tel svg{color:#fff}
+@media (max-width:1180px){.entete__tel span{display:none}.entete__tel{display:none}}
+.nav-mobile__tel{font-family:var(--f-ui);font-weight:400;margin:0 0 .8rem;color:var(--c-encre)}
+.nav-mobile{background:var(--c-blanc)}
+
+/* 1. le héros en triptyque : trois photos verticales côte à côte, chacune change en fondu, décalées */
+.jz-hero{align-items:end;min-height:min(100svh,880px)}
+.jz-triptyque{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--c-encre)}
+.jz-panneau{position:relative;overflow:hidden}
+.jz-panneau .image-fond{object-fit:cover;object-position:50% 45%}
+.jz-hero .hero__voile{background:linear-gradient(0deg,rgba(31,36,48,.86) 0%,rgba(31,36,48,.55) 34%,rgba(31,36,48,.12) 62%,rgba(31,36,48,.30) 100%)}
+.jz-hero .hero__contenu{justify-items:start;text-align:left;width:100%;gap:var(--e-4,1rem);padding-block:calc(var(--h-header) + 6rem) clamp(5.6rem,10vw,7.8rem)}
+.jz-hero .hero__titre{max-width:19ch;text-align:left;font-size:clamp(2.2rem,5.2vw,4.4rem);text-shadow:0 2px 22px rgba(31,36,48,.5)}
+.jz-hero .hero__titre em{font-style:italic;font-weight:500}
+.jz-hero .hero__sous-titre{text-align:left;margin-inline:0;max-width:56ch}
+.jz-hero .hero__ctas{justify-content:flex-start}
+@media (max-width:767px){
+  .jz-triptyque{grid-template-columns:1fr;gap:0}
+  .jz-panneau--2,.jz-panneau--3{display:none}
+  .jz-hero .hero__titre{font-size:clamp(1.9rem,8vw,2.4rem);max-width:100%}
+  .jz-hero .hero__contenu{padding-block:calc(var(--h-header) + 5rem) 5.4rem}
+  .jz-hero .hero__ctas .btn{width:100%;max-width:340px;justify-content:center}
+}
+
+/* une touche d'avis : ligne 1 les cinq étoiles (16 px, 3 px d'écart, une seule couleur), la note et la source ; ligne 2 la citation */
+.touche-avis{display:grid;gap:.3rem;margin:0;font-family:var(--f-ui);font-size:.92rem;line-height:1.35;color:var(--c-encre)}
+.touche-avis__ligne{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:.6rem;white-space:nowrap}
+.touche-avis__etoiles{display:inline-flex;flex-wrap:nowrap;white-space:nowrap;gap:3px;color:var(--etoile);flex:none;align-items:center}
+.touche-avis__etoiles svg{width:16px;height:16px;flex:none;display:block}
+.touche-avis__note{font-weight:700;flex:none}
+.touche-avis__source{font-size:.8rem;letter-spacing:.03em;color:var(--c-encre-doux);flex:none}
+.touche-avis__citation{font-family:var(--f-titre);font-style:italic;font-weight:500;font-size:1.08rem;color:var(--c-encre)}
+/* O2, O3 : dans le héros, aucun fond derrière l'avis ; deux lignes au plus ; la lisibilité vient de l'ombre et du voile */
+.touche-avis--hero{background:none;padding:0;border:0;box-shadow:none;color:#fff;text-shadow:0 1px 10px rgba(31,36,48,.75)}
+.touche-avis--hero .touche-avis__note,.touche-avis--hero .touche-avis__source,.touche-avis--hero .touche-avis__citation{color:#fff}
+.touche-avis--hero .touche-avis__etoiles svg{filter:drop-shadow(0 1px 3px rgba(31,36,48,.6))}
+.touche-avis--hero .touche-avis__citation{white-space:nowrap;font-size:clamp(.92rem,1.5vw,1.15rem)}
+/* O5 : dans une touche centrée, étoiles, note, source et citation sont centrées */
+.touche-avis--centre{justify-items:center;text-align:center;margin:0 auto clamp(1.6rem,3vw,2.4rem)}
+.touche-avis--bloc{margin-top:var(--e-5,1.25rem);justify-items:start}
+
+/* 2. la bande des quatre atouts : une carte blanche à cheval sur le bas du héros */
+.points{background:transparent;color:var(--c-encre);margin-top:calc(-1 * clamp(2.6rem,4.4vw,3.4rem));position:relative;z-index:5;padding-bottom:clamp(1rem,2vw,1.6rem);overflow:visible}
+.points > .contenant{max-width:1180px;padding-inline:var(--gouttiere,1.25rem)}
+.points__liste{display:grid;grid-template-columns:repeat(4,1fr);width:auto;gap:0;overflow:visible;scroll-snap-type:none;padding:clamp(1rem,2vw,1.6rem) clamp(.5rem,1.5vw,1.2rem);margin:0;background:#fff;border-radius:22px;box-shadow:0 18px 48px rgba(31,36,48,.16)}
+.points__item{display:grid;justify-items:center;align-content:start;text-align:center;gap:var(--e-2,.5rem);padding:.4rem clamp(.5rem,1.4vw,1.2rem);background:none;border-left:1px solid var(--bordure-douce)}
+.points__item:first-child{border-left:0}
+.points__item{border-radius:0}
+.points__icone{color:var(--c-bois-rose-fond)}
+.points__chiffre{color:var(--c-encre);font-size:clamp(1.4rem,2.2vw,1.95rem);white-space:nowrap}
+.points__libelle{color:var(--c-encre-doux);max-width:24ch}
+.points__liste{animation:none !important;transform:none !important;width:auto !important}
+@media (max-width:767px){
+  .points__item{width:auto !important;min-width:0 !important;max-width:100% !important;flex:1 1 0 !important}
+  .points__libelle{white-space:normal !important;overflow-wrap:break-word;max-width:100% !important}
+}
+@media (max-width:767px){
+  .points__liste{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:.4rem}
+  .points__item:nth-child(3){border-left:0}
+  .points__item{padding:.7rem .5rem;min-width:0}
+  .points__chiffre{white-space:normal;font-size:1.25rem;line-height:1.15}
+  .points__libelle{max-width:none;font-size:.84rem}
+}
+
+/* 3. « Les thermes à pied » : la carte des thermes et sa légende, puis le texte et « Compris dans le séjour » */
+.maison .section__entete{margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+.jz-plan{display:grid;grid-template-columns:1.45fr .85fr;gap:clamp(1rem,2.6vw,2rem);align-items:center;max-width:1100px;margin:0 auto clamp(2.4rem,5vw,3.8rem);padding:clamp(.8rem,1.6vw,1.1rem);background:#fff;border-radius:26px;box-shadow:var(--ombre-carte)}
+.jz-plan__carte{position:relative;overflow:hidden;border-radius:18px;height:clamp(240px,26vw,330px);background:var(--c-teinte)}
+.jz-plan__carte{margin:0}
+.jz-plan__carte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.jz-plan__legende{list-style:none;margin:0;padding:0 clamp(.2rem,1vw,.8rem) 0 0;display:grid;gap:1.1rem}
+.jz-plan__legende li{display:grid;grid-template-columns:auto 1fr;gap:.85rem;align-items:center;font-size:.92rem;color:var(--c-encre-doux);line-height:1.45}
+.jz-plan__legende b{display:block;font-family:var(--f-titre);font-weight:600;font-size:1.12rem;color:var(--c-encre)}
+.jz-plan__pastille{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--c-teinte);color:var(--c-bois-rose-fond)}
+.jz-plan__pastille svg{width:24px;height:24px}
+.jz-plan__pastille--plein{background:var(--c-bois-rose-fond);color:#fff}
+.jz-plan__credit{grid-column:1/-1;margin:-.5rem 0 0;font-size:.74rem;color:var(--c-encre-doux);text-align:left;padding-left:.3rem}
+.jz-plan__credit a{color:inherit}
+@media (max-width:860px){
+  .jz-plan{grid-template-columns:1fr;padding:.7rem}
+  .jz-plan__legende{padding:.4rem .5rem .2rem}
+}
+.jz-maison{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(1.4rem,4vw,3.6rem);align-items:start}
+.jz-maison__texte h3{font-family:var(--f-titre);font-size:clamp(1.5rem,2.4vw,2rem);margin:0 0 .7rem}
+.jz-maison__texte p{color:var(--c-encre-doux);margin:0;max-width:44ch}
+.jz-maison__compris{background:#fff;border-radius:22px;padding:clamp(1.1rem,2.2vw,1.6rem) clamp(1.1rem,2.6vw,1.8rem);box-shadow:var(--ombre-carte)}
+.jz-maison__compris .equipements-maison__titre{display:block;font-family:var(--f-titre);font-weight:600;font-size:clamp(1.2rem,2vw,1.45rem);margin:0 0 .9rem}
+.jz-maison__compris .equipements--pictos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:0;padding:0;list-style:none}
+.jz-maison__compris .equipements--pictos li{display:flex;align-items:center;gap:.55rem;padding:.75rem .8rem;background:var(--c-teinte);border-radius:14px;color:var(--c-encre);font-size:.9rem;line-height:1.25}
+.jz-maison__compris .equipements--pictos svg{flex:none;width:20px;height:20px;color:var(--c-bois-rose-fond)}
+@media (max-width:1023px){.jz-maison{grid-template-columns:1fr}}
+@media (max-width:767px){.jz-maison__compris .equipements--pictos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.jz-maison__compris .equipements--pictos li{padding:.6rem .6rem;font-size:.85rem;gap:.45rem}}
+
+/* 4. les deux logements : deux grandes cartes à fiche, puis « Venir en cure » */
+.jz-cartes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.2rem,2.6vw,2rem)}
+.jz-carte .carte-chambre__corps{display:flex;flex-direction:column;gap:.35rem}
+.jz-cartes .jz-carte.carte-chambre .carte-chambre__titre,.jz-cartes .jz-carte.carte-chambre .carte-chambre__meta,.jz-cartes .jz-carte.carte-chambre .carte-chambre__resume,.jz-cartes .jz-carte.carte-chambre .carte-chambre__puces{min-height:0;margin:0}
+.jz-carte .carte-chambre__corps{gap:.6rem;min-height:0}
+.jz-carte .carte-chambre__resume{margin-top:.2rem}
+.jz-carte .carte-chambre__titre{font-family:var(--f-titre);font-size:clamp(1.6rem,2.4vw,2rem)}
+.jz-carte__actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;margin-top:auto;padding-top:.6rem}
+.carte-chambre__puces{align-content:flex-start;align-items:flex-start}
+@media (max-width:860px){.jz-cartes{grid-template-columns:1fr}}
+.jz-cure{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.4rem,3.4vw,3rem);align-items:center;margin-top:clamp(2.4rem,5vw,4rem);padding:clamp(1rem,2vw,1.4rem);background:var(--c-teinte);border-radius:28px}
+.jz-cure__visuel .placeholder-img{border-radius:20px}
+.jz-cure__texte h3{font-family:var(--f-titre);font-size:clamp(1.5rem,2.5vw,2.1rem);margin:.2rem 0 1rem}
+.jz-cure__faits{list-style:none;padding:0;margin:0 0 1.3rem;display:grid;gap:.65rem}
+.jz-cure__faits li{display:flex;gap:.65rem;align-items:flex-start;line-height:1.4}
+.jz-cure__faits svg{flex:none;width:21px;height:21px;margin-top:.05rem;color:var(--c-bois-rose-fond)}
+@media (max-width:860px){.jz-cure{grid-template-columns:1fr}}
+
+/* 5. la galerie : une grille pleine et d'équerre (O6) ; quatre colonnes, deux grandes cases de 2 sur 2, huit petites ; au survol le coin reste rond (O7) */
+.jz-galerie{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,15vw,215px);grid-auto-flow:dense;gap:12px}
+.jz-galerie__item{position:relative;display:block;padding:0;border:0;margin:0;border-radius:16px;overflow:hidden;cursor:zoom-in;background:var(--c-teinte);isolation:isolate}
+.jz-galerie__item--large{grid-column:span 2;grid-row:span 2}
+.jz-galerie__item img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.jz-galerie__item:hover img,.jz-galerie__item:focus-visible img{transform:scale(1.05)}
+@media (max-width:767px){.jz-galerie{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(120px,38vw,170px);gap:8px}}
+
+/* 6. les activités : six tuiles sans introduction, trois photos libres et trois dessinées */
+.jz-tuiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.9rem,2vw,1.4rem)}
+.jz-tuile{position:relative;min-height:clamp(230px,24vw,300px);border-radius:20px;overflow:hidden;display:flex;align-items:flex-end;isolation:isolate}
+.jz-tuile--photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s ease}
+.jz-tuile--photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(31,36,48,0) 30%,rgba(31,36,48,.78) 100%)}
+.jz-tuile--photo:hover img{transform:scale(1.04)}
+.jz-tuile--dessin{background:var(--c-teinte);color:var(--c-encre);border:1px solid var(--bordure-douce)}
+.jz-tuile__dessin{position:absolute;top:clamp(1rem,2vw,1.5rem);right:clamp(1rem,2vw,1.5rem);width:clamp(84px,9vw,118px);height:clamp(84px,9vw,118px);color:var(--c-bois-rose-fond)}
+.jz-tuile__dessin svg{width:100%;height:100%;stroke-width:1}
+.jz-tuile__texte{padding:clamp(1rem,2vw,1.4rem)}
+.jz-tuile__texte h3{font-family:var(--f-titre);font-size:clamp(1.3rem,1.9vw,1.6rem);color:var(--c-encre);margin:0 0 .3rem}
+.jz-tuile__texte p{margin:0;color:var(--c-encre-doux);font-size:.93rem;line-height:1.4;max-width:34ch}
+.jz-tuile--photo .jz-tuile__texte h3{color:#fff}
+.jz-tuile--photo .jz-tuile__texte p{color:rgba(255,255,255,.92)}
+.jz-tuile--photo .jz-tuile__texte{text-shadow:0 1px 8px rgba(31,36,48,.55)}
+/* O8 : le crédit des photos libres, centré sous les tuiles, une ligne (deux au plus) */
+.jz-credits{text-align:center;max-width:62ch;margin:1.1rem auto 0;font-size:.82rem;line-height:1.45;color:var(--c-encre-doux)}
+@media (max-width:900px){.jz-tuiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.jz-tuiles{grid-template-columns:1fr}.jz-tuile{min-height:210px}}
+
+/* 7. le contact : la photo à gauche ; à droite le formulaire, puis le numéro, puis l'e-mail juste en dessous (O9, O10, O11) */
+.jz-contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.4rem,4vw,3.6rem);align-items:start}
+.jz-contact__visuel .placeholder-img{border-radius:24px;box-shadow:var(--ombre-carte)}
+.jz-contact__cote{display:grid;gap:1.2rem}
+.jz-contact__cote .section__entete{margin:0;text-align:left}
+.jz-coordonnees{display:grid;gap:.45rem;padding:1rem 1.2rem;background:#fff;border-radius:18px;border:1px solid var(--bordure-douce)}
+.jz-coordonnees__ligne{display:flex;align-items:center;gap:.6rem;margin:0;font-family:var(--f-ui);font-weight:400;font-size:1.05rem;color:var(--c-encre);white-space:nowrap}
+.jz-coordonnees__mail span{white-space:normal;overflow-wrap:anywhere}
+.jz-coordonnees svg{flex:none;width:19px;height:19px;color:var(--c-bois-rose-fond)}
+.champ__label .facultatif{font-weight:400;color:var(--texte-doux)}
+@media (max-width:860px){.jz-contact{grid-template-columns:1fr}.jz-contact__visuel{display:none}}
+
+/* 8. le pied de page : clair, jamais sombre */
+.pied{background:#FFFFFF;color:var(--c-encre);border-top:1px solid var(--bordure-douce)}
+.pied a{color:var(--c-encre)}
+.pied a:hover{color:var(--c-bois-rose-sombre)}
+.pied__baseline{color:var(--c-encre-doux)}
+.pied__titre{color:var(--c-bois-rose)}
+.pied__liste li{font-size:var(--fs-petit);color:var(--c-encre)}
+.pied__bas{border-top:1px solid var(--bordure-douce);color:var(--c-encre-doux)}
+
+/* les fiches en fenêtre et la visionneuse : la photo entière (contain), jamais recadrée, au plus 72 % de la hauteur d'écran */
+.modale--lightbox .carrousel__vue{display:flex;align-items:center;justify-content:center}
+.modale--lightbox .carrousel__vue .placeholder-img{margin-inline:auto;width:100%;max-height:72vh}
+.modale--lightbox .carrousel__vue img,.modale--lightbox .placeholder-img img{object-fit:contain !important;background:var(--c-encre);max-height:72vh}
+
+/* les pages à part (FAQ et mentions) */
+.page-faq .entete,.page-mentions .entete{position:sticky;background:var(--c-ivoire);box-shadow:var(--ombre-header)}
+.mentions{padding-top:clamp(2rem,6vw,4rem)}
+.mentions__texte{max-width:var(--largeur-texte)}
+.mentions__texte h1{font-family:var(--f-titre);font-weight:600;font-size:var(--fs-h2);margin-bottom:1rem}
+.mentions__texte h2{font-family:var(--f-titre);font-weight:600;font-size:1.4rem;margin:1.6rem 0 .5rem}
+.a-completer{background:var(--c-creme);border-left:4px solid var(--c-ocre);padding:.2rem .6rem;border-radius:4px}
+.faq-page{padding-top:clamp(2rem,6vw,4rem)}
+.faq-page .contenant{max-width:860px}
+.faq-page h1{font-family:var(--f-titre);font-weight:600;font-size:var(--fs-h2);margin:.4rem 0 1.4rem}
+.faq-page__retour{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--f-ui);font-weight:700;font-size:.95rem;text-decoration:none;color:var(--c-bois-rose)}
+.faq-page__retour svg{width:18px;height:18px;transform:rotate(180deg)}
+.faq-villa{max-width:860px;margin:0 auto}
+.faq-villa__q{background:var(--c-blanc);border:1px solid var(--bordure-douce);border-radius:var(--r-carte);margin-bottom:.75rem}
+.faq-villa__q summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem}
+.faq-villa__q summary::-webkit-details-marker{display:none}
+.faq-villa__q summary h2{font-family:var(--f-titre);font-weight:600;font-size:clamp(1.05rem,1.8vw,1.25rem);margin:0}
+.faq-villa__pm{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c-creme);color:var(--c-bois-rose);display:grid;place-items:center;font-size:1.4rem;line-height:1}
+.faq-villa__pm::before{content:"+"}
+.faq-villa__q[open] .faq-villa__pm::before{content:"\2212"}
+.faq-villa__q p{margin:0;padding:0 1.25rem 1.1rem;color:var(--c-encre-doux)}
+
+/* sur téléphone, la barre fixe du bas ne porte que « Réserver » (O11 : aucune barre d'appel) */
+.barre-appel{display:none}
+@media (max-width:767px){
+  .barre-appel.jz-barre{display:grid;grid-template-columns:1fr;position:fixed;z-index:90;left:12px;right:12px;bottom:10px;padding:6px;border-radius:999px;background:rgba(255,255,255,.97);box-shadow:0 10px 30px rgba(31,36,48,.26)}
+  .barre-appel.jz-barre a{display:flex;align-items:center;justify-content:center;padding:13px 10px;border-radius:999px;font-family:var(--f-ui);font-weight:700;font-size:1rem;text-decoration:none;color:#fff;background:var(--c-bois-rose-fond)}
+  .pied{padding-bottom:96px}
+}
