@@ -66,8 +66,6 @@ h1,h2,h3,.chapo{text-wrap:balance}
 .hero__titre{text-shadow:0 2px 22px rgba(31,36,48,.5)}
 /* nos deux appels sont plus longs que ceux de T'Nature : sur téléphone ils passent sur deux lignes au lieu de déborder */
 @media (max-width:767px){.hero__ctas{flex-wrap:wrap}}
-/* « Les chambres » tient sur une ligne dans sa tuile */
-.carte-espace__titre{font-size:clamp(1.3rem,1.9vw,1.65rem);white-space:nowrap}
 
 /* les avis : aucun n'est inventé (Tom, 16/12/2026). Cinq étoiles grises de 17 px, une seule couleur, puis « Avis à venir » sur la même ligne */
 .avis-badge--a-venir .avis-badge__ligne{display:inline-flex;flex-wrap:nowrap;white-space:nowrap;align-items:center}
@@ -96,7 +94,33 @@ h1,h2,h3,.chapo{text-wrap:balance}
 .carte-activite__a-venir{position:absolute;right:1.2rem;top:1.3rem;display:flex;align-items:center;gap:.45rem;font-family:var(--f-ui);font-weight:600;font-size:.9rem;color:color-mix(in srgb,#1F2430 60%,#FFFFFF)}
 .carte-activite__a-venir svg{width:24px;height:24px}
 
-/* 3. la carte des thermes dans la case du gabarit : une image fixe, sans bouton ni lien d'itinéraire */
+/* 3. les espaces rangés par logement (Tom, 17/12/2026 : « bien séparer les 2 logements »), comme L'Éhotilée : un groupe titré par logement,
+   une tuile par pièce ; puis « Compris dans le séjour » en deux cases (une par logement) puis la carte des thermes sur toute la largeur */
+.espaces__groupe{margin-top:clamp(2rem,4vw,3rem)}
+.espaces__entete{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1rem;margin-bottom:1rem;padding-left:.9rem;border-left:3px solid var(--c-bois-rose-fond)}
+.espaces__titre{font-family:var(--f-titre);font-weight:600;font-size:clamp(1.4rem,2.2vw,1.75rem);line-height:1.15;margin:0}
+.espaces__sous{margin:0;font-size:.95rem;color:var(--c-encre-doux)}
+.espaces__groupe .espaces__grille{margin-top:0}
+.carte-espace__titre{white-space:nowrap}
+@media (min-width:768px){
+  .espaces__groupe .espaces__grille{grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}
+  .espaces__groupe .carte-espace{aspect-ratio:3/4}
+  .espaces__groupe .carte-espace__titre{font-size:clamp(1.05rem,1.5vw,1.25rem)}
+  .espaces__groupe .carte-espace__pied{padding:.85rem 1rem;gap:.5rem}
+  .espaces__groupe .carte-espace__loupe{width:32px;height:32px}
+}
+.espaces__bas{margin-top:clamp(2rem,4vw,3rem)}
+.espaces__bas-titre{grid-column:1/-1;margin:0 0 -.25rem}
+.espaces__bas-titre h3{margin:0}
+.espaces__bas .jz-carte{grid-column:1/-1;min-height:320px}
+@media (max-width:767px){
+  /* le gabarit ne laisse que le bouton sur téléphone ; avec deux cases il faut dire laquelle est laquelle */
+  .equipements-maison__titre{display:block}
+  .equipements-maison .equipements--pictos{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+  .equipements-maison .equipements--pictos li{font-size:.9rem}
+}
+
+/* la carte des thermes dans la case du gabarit : une image fixe, sans bouton ni lien d'itinéraire */
 .jz-carte{display:block;min-height:340px}
 .jz-carte__image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .jz-carte__legende{position:absolute;left:12px;right:12px;bottom:36px;display:flex;align-items:center;gap:.7rem;margin:0;padding:.7rem .9rem;background:rgba(255,255,255,.95);border-radius:14px;box-shadow:var(--ombre-carte);font-size:.88rem;line-height:1.35;color:var(--c-encre-doux)}
